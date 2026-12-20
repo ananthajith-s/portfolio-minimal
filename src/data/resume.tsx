@@ -7,7 +7,7 @@ import { Typescript } from "@/components/ui/svgs/typescript";
 export const DATA = {
   name: "Ananthajith S",
   initials: "AS",
-  url: "https://ananthajith-s.vercel.app",
+  url: "https://portfolio-minimal.ananthajithsaji.workers.dev/",
   location: "Wayanad, Kerala, India",
   locationLink: "https://www.google.com/maps/place/Wayanad,+Kerala,+India",
   description:
