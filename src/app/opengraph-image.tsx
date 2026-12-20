@@ -1,8 +1,10 @@
  
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { DATA } from "@/data/resume";
 
-export const runtime = "edge";
+export const dynamic = "force-static";
 
 export const alt = DATA.name;
 export const size = {
@@ -14,14 +16,23 @@ export const contentType = "image/png";
 const getFontData = async () => {
     try {
         const [cabinetGrotesk, clashDisplay] = await Promise.all([
-            fetch(
-                new URL("../../public/fonts/CabinetGrotesk-Medium.ttf", import.meta.url)
-            ).then((res) => res.arrayBuffer()),
-            fetch(
-                new URL("../../public/fonts/ClashDisplay-Semibold.ttf", import.meta.url)
-            ).then((res) => res.arrayBuffer()),
+            readFile(
+                path.join(process.cwd(), "public/fonts/CabinetGrotesk-Medium.ttf")
+            ),
+            readFile(
+                path.join(process.cwd(), "public/fonts/ClashDisplay-Semibold.ttf")
+            ),
         ]);
-        return { cabinetGrotesk, clashDisplay };
+        return {
+            cabinetGrotesk: cabinetGrotesk.buffer.slice(
+                cabinetGrotesk.byteOffset,
+                cabinetGrotesk.byteOffset + cabinetGrotesk.byteLength
+            ),
+            clashDisplay: clashDisplay.buffer.slice(
+                clashDisplay.byteOffset,
+                clashDisplay.byteOffset + clashDisplay.byteLength
+            ),
+        };
     } catch (error) {
         console.error("Failed to load fonts:", error);
         return null;
@@ -105,12 +116,29 @@ const styles = {
     },
 } as const;
 
+const getAvatarDataUrl = async () => {
+    if (!DATA.avatarUrl) return undefined;
+    if (/^https?:\/\//.test(DATA.avatarUrl)) {
+        return new URL(DATA.avatarUrl, DATA.url).toString();
+    }
+    const filePath = path.join(
+        process.cwd(),
+        "public",
+        DATA.avatarUrl.replace(/^\//, "")
+    );
+    const ext = path.extname(filePath).toLowerCase();
+    const mime =
+        ext === ".png" ? "image/png" : ext === ".webp" ? "image/webp" : "image/jpeg";
+    const file = await readFile(filePath);
+    return `data:${mime};base64,${file.toString("base64")}`;
+};
+
 export default async function Image() {
     try {
-        const fontData = await getFontData();
-        const imageUrl = DATA.avatarUrl
-            ? new URL(DATA.avatarUrl, DATA.url).toString()
-            : undefined;
+        const [fontData, imageUrl] = await Promise.all([
+            getFontData(),
+            getAvatarDataUrl(),
+        ]);
 
         return new ImageResponse(
             (
