@@ -13,7 +13,7 @@ export const DATA = {
   description:
     "Backend Developer focused on building secure, high-performance REST APIs with Node.js and MySQL.",
   summary:
-    "Backend Developer with a B.Tech in Information Technology and hands-on experience delivering production REST APIs for educational institutions. Currently a Full Stack Developer Intern at [MusB Research](https://www.linkedin.com/company/musb-res/home/). I work primarily with Node.js, TypeScript, and MySQL — from designing 45+ table schemas and encrypted student data to implementing FIDO2/WebAuthn passwordless login, FFmpeg audio streaming, and idempotent endpoints. I care about clean architecture, security, and APIs that hold up under load.",
+    "Backend Developer with a B.Tech in Information Technology and hands-on experience delivering production REST APIs for educational institutions. Currently a Full Stack Developer Intern at [MusB Research](https://www.linkedin.com/company/musb-res). I work primarily with Node.js, TypeScript, and MySQL — from designing 45+ table schemas and encrypted student data to implementing FIDO2/WebAuthn passwordless login, FFmpeg audio streaming, and idempotent endpoints. I care about clean architecture, security, and APIs that hold up under load.",
   avatarUrl: "/profile.jpg",
   skills: [
     { name: "TypeScript", icon: Typescript },
@@ -63,7 +63,7 @@ export const DATA = {
   work: [
     {
       company: "MusB Research",
-      href: "https://www.linkedin.com/company/musb-res/home/",
+      href: "https://www.linkedin.com/company/musb-res",
       badges: [],
       location: "",
       title: "Full Stack Developer Intern",
